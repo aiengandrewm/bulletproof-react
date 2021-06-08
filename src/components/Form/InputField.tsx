@@ -1,31 +1,26 @@
 import clsx from 'clsx';
 import { UseFormRegisterReturn } from 'react-hook-form';
-type InputFieldProps = {
-  name: string;
-  type: 'text' | 'email' | 'password';
-  label?: string;
+
+import { FieldWrapper, FieldWrapperPassThroughProps } from './FieldWrapper';
+
+type InputFieldProps = FieldWrapperPassThroughProps & {
+  type?: 'text' | 'email' | 'password';
   className?: string;
   registration: Partial<UseFormRegisterReturn>;
 };
 
 export const InputField = (props: InputFieldProps) => {
-  const { name, type, label, className, registration } = props;
+  const { type = 'text', label, className, registration, error } = props;
   return (
-    <div>
-      <label htmlFor={name} className="block text-sm font-medium text-gray-700">
-        {label}
-      </label>
-      <div className="mt-1">
-        <input
-          id={name}
-          type={type}
-          className={clsx(
-            'appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm',
-            className
-          )}
-          {...registration}
-        />
-      </div>
-    </div>
+    <FieldWrapper label={label} error={error}>
+      <input
+        type={type}
+        className={clsx(
+          'appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm',
+          className
+        )}
+        {...registration}
+      />
+    </FieldWrapper>
   );
 };
